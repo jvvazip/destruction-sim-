@@ -1,0 +1,210 @@
+--// Rayfield Load
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+--// Window
+local Window = Rayfield:CreateWindow({
+    Name = "GeezyHub",
+    LoadingTitle = "GeezyHub Loading...",
+    LoadingSubtitle = "by jvva",
+    ConfigurationSaving = {
+        Enabled = true,
+        FolderName = "GeezyHub",
+        FileName = "Config"
+    },
+    KeySystem = true,
+    KeySettings = {
+        Title = "GeezyHub Key",
+        Subtitle = "Get key from Discord",
+        Note = "Discord link copied to clipboard",
+        FileName = "GeezyKey",
+        SaveKey = true,
+        GrabKeyFromSite = false,
+        Key = {"geezy901"}
+    }
+})
+
+--// Auto copy Discord
+pcall(function()
+    setclipboard("https://discord.gg/N8PXMQ3A")
+end)
+
+Rayfield:Notify({
+    Title = "GeezyHub",
+    Content = "Discord link copied to clipboard.",
+    Duration = 5
+})
+
+--// Services
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+--// Tabs
+local MainTab = Window:CreateTab("Main", 4483362458)
+local BoostTab = Window:CreateTab("Boosts", 4483362458)
+local ExploitTab = Window:CreateTab("Exploits", 4483362458)
+local UITab = Window:CreateTab("UI", 4483362458)
+
+--------------------------------------------------
+-- 🔥 MAIN (Money + Levels)
+--------------------------------------------------
+
+local moneyAmount = 99999999
+local levelAmount = 10
+
+MainTab:CreateSlider({
+    Name = "Money Amount",
+    Range = {1, 99999999},
+    Increment = 1,
+    CurrentValue = 99999999,
+    Callback = function(Value)
+        moneyAmount = Value
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Give Money",
+    Callback = function()
+        pcall(function()
+            ReplicatedStorage.Remotes.generateBoost:FireServer("Coins", 480, moneyAmount)
+        end)
+    end
+})
+
+MainTab:CreateSlider({
+    Name = "Levels Amount",
+    Range = {1, 50},
+    Increment = 1,
+    CurrentValue = 10,
+    Callback = function(Value)
+        levelAmount = Value
+    end
+})
+
+MainTab:CreateButton({
+    Name = "Give Levels",
+    Callback = function()
+        pcall(function()
+            ReplicatedStorage.Remotes.generateBoost:FireServer("Levels", 480, levelAmount)
+        end)
+    end
+})
+
+--------------------------------------------------
+-- ⚡ BOOSTS
+--------------------------------------------------
+
+BoostTab:CreateButton({
+    Name = "Coin Boost x1M",
+    Callback = function()
+        ReplicatedStorage.Remotes.generateBoost:FireServer("CoinBoost", 36000, 1000000)
+    end
+})
+
+BoostTab:CreateButton({
+    Name = "XP Boost x1M",
+    Callback = function()
+        ReplicatedStorage.Remotes.generateBoost:FireServer("XPBoost", 36000, 1000000)
+    end
+})
+
+BoostTab:CreateButton({
+    Name = "Speed Boost",
+    Callback = function()
+        ReplicatedStorage.Remotes.generateBoost:FireServer("ExtraSpeed", 36000, 2)
+    end
+})
+
+BoostTab:CreateButton({
+    Name = "Super Jump",
+    Callback = function()
+        ReplicatedStorage.Remotes.generateBoost:FireServer("SuperJump", 36000, 2)
+    end
+})
+
+--------------------------------------------------
+-- 💣 EXPLOITS (BEST WORKING PARTS)
+--------------------------------------------------
+
+local explode = false
+local radius = 100
+
+ExploitTab:CreateToggle({
+    Name = "Explosion Aura",
+    CurrentValue = false,
+    Callback = function(Value)
+        explode = Value
+        while explode do
+            task.wait()
+            pcall(function()
+                ReplicatedStorage.Remotes.explodeRocket:FireServer(
+                    tick(),
+                    nil,
+                    game.Players.LocalPlayer.Character.HumanoidRootPart.Position + Vector3.new(
+                        math.random(-radius, radius),
+                        0,
+                        math.random(-radius, radius)
+                    ),
+                    nil
+                )
+            end)
+        end
+    end
+})
+
+ExploitTab:CreateSlider({
+    Name = "Explosion Radius",
+    Range = {10, 500},
+    Increment = 5,
+    CurrentValue = 100,
+    Callback = function(Value)
+        radius = Value
+    end
+})
+
+ExploitTab:CreateToggle({
+    Name = "Auto Rank Up",
+    CurrentValue = false,
+    Callback = function(Value)
+        while Value do
+            task.wait(0.1)
+            pcall(function()
+                ReplicatedStorage.Remotes.rankUp:FireServer()
+            end)
+        end
+    end
+})
+
+ExploitTab:CreateToggle({
+    Name = "Auto Sell",
+    CurrentValue = false,
+    Callback = function(Value)
+        while Value do
+            task.wait(0.1)
+            pcall(function()
+                ReplicatedStorage.Remotes.sellBricks:FireServer()
+            end)
+        end
+    end
+})
+
+--------------------------------------------------
+-- 🎨 UI TAB
+--------------------------------------------------
+
+UITab:CreateButton({
+    Name = "Copy Discord Again",
+    Callback = function()
+        setclipboard("https://discord.gg/N8PXMQ3A")
+        Rayfield:Notify({
+            Title = "Copied!",
+            Content = "Discord link copied again.",
+            Duration = 3
+        })
+    end
+})
+
+UITab:CreateButton({
+    Name = "Destroy GUI",
+    Callback = function()
+        Rayfield:Destroy()
+    end
+})
